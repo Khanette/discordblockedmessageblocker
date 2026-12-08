@@ -1,0 +1,21 @@
+/* Discord Desktop - Completely Hide Blocked & Ignored Messages */
+
+/* Primary rule: elements identified by the React Fiber observer */
+[data-dhb-hidden="1"] {
+  display: none !important;
+}
+
+/* Legacy fallback rules (for builds that still expose unhashed class names) */
+[class*="groupStart"]:has([class*="blockedSystemMessage"]),
+[class*="groupStart"]:has([class*="ignoredSystemMessage"]),
+[class*="groupStart"]:has([class*="blockedMessageText"]),
+[class*="messageListItem"]:has([class*="blockedSystemMessage"]),
+[class*="messageListItem"]:has([class*="ignoredSystemMessage"]),
+[class*="messageListItem"]:has([class*="blockedMessageText"]),
+li[id^="chat-messages-"]:has([class*="blockedSystemMessage"]),
+li[id^="chat-messages-"]:has([class*="ignoredSystemMessage"]),
+li[id^="chat-messages-"]:has([class*="blockedMessageText"]),
+[class*="blockedSystemMessage"],
+[class*="ignoredSystemMessage"] {
+  display: none !important;
+}
